@@ -317,6 +317,9 @@
     checklist: secaoChecklist,
     assistente: function (c) {
       return window.REA_AGENTE ? window.REA_AGENTE.html(c) : '<h2>7 · Agente IA</h2><p>Carregando…</p>';
+    },
+    estudio: function (c) {
+      return window.REA_ESTUDIO ? window.REA_ESTUDIO.html(c) : '<h2>8 · Estúdio</h2><p>Carregando…</p>';
     }
   };
 
@@ -355,6 +358,7 @@
     });
     if (secaoAtual === 'checklist') atualizarProgresso();
     if (secaoAtual === 'assistente' && window.REA_AGENTE) window.REA_AGENTE.montar(c);
+    if (secaoAtual === 'estudio' && window.REA_ESTUDIO) window.REA_ESTUDIO.montar(c);
   }
 
   function atualizarProgresso() {

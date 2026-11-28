@@ -113,7 +113,22 @@ footer { color: var(--muted); font-size: 13px; padding: 6px 18px 30px; }
 .acoes-rapidas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .acoes-rapidas button { font-size: 12px; padding: 6px 9px; }
 #resumoAgente { max-height: 430px; white-space: pre-wrap; word-break: break-word; font-size: 12px; }
-@media (max-width: 820px) { .agente-grid { grid-template-columns: 1fr; } }
+.estudio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.estudio-col { min-width: 0; }
+.estudio-col label { margin-bottom: 8px; }
+.botao-link { display: inline-block; text-decoration: none; padding: 8px 12px; border-radius: 7px; }
+.est-preview {
+  border: 1px solid var(--borda); border-radius: 14px; padding: 18px;
+  min-height: 300px; box-shadow: 0 8px 24px #0006;
+}
+.prev-titulo { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+.prev-sub { font-size: 13px; margin-bottom: 14px; }
+.prev-botao { border: 0; border-radius: 7px; padding: 8px 14px; font: inherit; cursor: pointer; }
+.prev-lista { margin-top: 14px; font-size: 13px; color: var(--muted); line-height: 1.7; }
+@media (max-width: 820px) {
+  .agente-grid { grid-template-columns: 1fr; }
+  .estudio-grid { grid-template-columns: 1fr; }
+}
 @media (max-width: 640px) {
   .topo h1 { font-size: 24px; }
   .card { padding: 15px; }
