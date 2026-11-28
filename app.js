@@ -320,6 +320,9 @@
     },
     estudio: function (c) {
       return window.REA_ESTUDIO ? window.REA_ESTUDIO.html(c) : '<h2>8 · Estúdio</h2><p>Carregando…</p>';
+    },
+    analisador: function (c) {
+      return window.REA_ANALISADOR ? window.REA_ANALISADOR.html(c) : '<h2>9 · Analisador</h2><p>Carregando…</p>';
     }
   };
 
@@ -359,6 +362,7 @@
     if (secaoAtual === 'checklist') atualizarProgresso();
     if (secaoAtual === 'assistente' && window.REA_AGENTE) window.REA_AGENTE.montar(c);
     if (secaoAtual === 'estudio' && window.REA_ESTUDIO) window.REA_ESTUDIO.montar(c);
+    if (secaoAtual === 'analisador' && window.REA_ANALISADOR) window.REA_ANALISADOR.montar(c);
   }
 
   function atualizarProgresso() {

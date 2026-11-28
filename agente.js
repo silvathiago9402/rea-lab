@@ -759,15 +759,19 @@
     res.textContent = resumo();
   }
 
+  async function processarArquivo(nome, buf) {
+    if (/\.apk$/i.test(nome)) return analisarApk(nome, buf);
+    if (/\.dex$/i.test(nome)) return analisarDex(nome, buf);
+    if (/\.(pcap|cap)$/i.test(nome)) return analisarPcap(nome, buf);
+    return analisarTexto(nome, new TextDecoder('utf-8').decode(buf.slice(0, 2000000)));
+  }
+
   async function carregarArquivos(files) {
     for (var i = 0; i < files.length; i++) {
       var f = files[i];
       try {
-        var buf = await f.arrayBuffer(), art;
-        if (/\.apk$/i.test(f.name)) art = await analisarApk(f.name, buf);
-        else if (/\.dex$/i.test(f.name)) art = await analisarDex(f.name, buf);
-        else if (/\.(pcap|cap)$/i.test(f.name)) art = analisarPcap(f.name, buf);
-        else art = analisarTexto(f.name, new TextDecoder('utf-8').decode(buf.slice(0, 2000000)));
+        var buf = await f.arrayBuffer();
+        var art = await processarArquivo(f.name, buf);
         estado.arquivos.push(art);
         logMsg('sistema', 'Carregado: ' + f.name + ' (' + art.tipo + '). ' +
           'Pergunte sobre permissões, strings, hooks ou peça um relatório.');
@@ -860,5 +864,7 @@
     atualizarArquivos();
   }
 
-  window.REA_AGENTE = { html: html, montar: montar, resumo: resumo };
+  window.REA_AGENTE = {
+    html: html, montar: montar, resumo: resumo, processar: processarArquivo
+  };
 })();
