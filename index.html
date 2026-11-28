@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>REA Lab — Guia de engenharia reversa</title>
-  <meta name="description" content="Guia interativo e offline para montar um ambiente de engenharia reversa Android, iOS, Windows e Linux.">
+  <meta name="description" content="Guia interativo e agente IA no navegador para engenharia reversa autorizada Android, iOS, Windows e Linux.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topo">
     <div class="wrap">
       <h1>REA Lab</h1>
-      <p>Engenharia reversa autorizada — guia passo a passo, comandos e checklist</p>
+      <p>Engenharia reversa autorizada — guia passo a passo, comandos, checklist e agente IA no navegador</p>
     </div>
   </header>
 
@@ -76,6 +76,7 @@
       <button data-secao="fluxo">4 · Fluxo de análise</button>
       <button data-secao="interpretar">5 · Ler e documentar</button>
       <button data-secao="checklist">6 · Checklist</button>
+      <button data-secao="assistente">7 · Agente IA</button>
     </nav>
 
     <section class="card" id="conteudo"></section>
@@ -86,9 +87,10 @@
   </main>
 
   <footer class="wrap">
-    <p>Conteúdo gerado localmente no navegador. Sem coleta de dados, sem envio para servidor.</p>
+    <p>Conteúdo gerado localmente no navegador. No modo local não há coleta nem envio; no modo IA os dados e a chave vão direto ao provedor escolhido.</p>
   </footer>
 
   <script src="app.js"></script>
+  <script src="agente.js"></script>
 </body>
 </html>

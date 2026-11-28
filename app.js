@@ -314,7 +314,10 @@
     ambiente: secaoAmbiente,
     fluxo: secaoFluxo,
     interpretar: secaoInterpretar,
-    checklist: secaoChecklist
+    checklist: secaoChecklist,
+    assistente: function (c) {
+      return window.REA_AGENTE ? window.REA_AGENTE.html(c) : '<h2>7 · Agente IA</h2><p>Carregando…</p>';
+    }
   };
 
   var secaoAtual = 'ferramentas';
@@ -351,6 +354,7 @@
       });
     });
     if (secaoAtual === 'checklist') atualizarProgresso();
+    if (secaoAtual === 'assistente' && window.REA_AGENTE) window.REA_AGENTE.montar(c);
   }
 
   function atualizarProgresso() {
@@ -396,6 +400,12 @@
     ];
     var v = lerChecks();
     CHECKS.forEach(function (t, i) { linhas.push('- [' + (v[i] ? 'x' : ' ') + '] ' + t); });
+    if (window.REA_AGENTE) {
+      var artefatos = window.REA_AGENTE.resumo();
+      if (artefatos.indexOf('Nenhum artefato') !== 0) {
+        linhas.push('', '## Artefatos analisados no navegador', '', artefatos);
+      }
+    }
     return linhas.join('\n');
   }
 
